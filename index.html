@@ -23,10 +23,13 @@ header.top{position:sticky;top:0;z-index:10;background:rgba(27,29,31,.94);backdr
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;font:600 15px/1 Inter,sans-serif;letter-spacing:.18em}
 .brand svg{flex:none}
+.brandbox{display:flex;flex-direction:column;gap:3px}
+.corp{white-space:nowrap;margin-left:36px;font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#D39467;text-decoration:none;padding:3px 0}
+.corp:hover{color:#F4EFE6;text-decoration:underline}
 nav.menu{display:flex;gap:22px}
 nav.menu a{color:#D9D2C5;text-decoration:none;font:500 14px/1 Inter,sans-serif;letter-spacing:.04em;padding:8px 0}
 nav.menu a:hover{color:var(--copper2)}
-@media (max-width:720px){nav.menu{gap:14px}nav.menu a{font-size:13px;white-space:nowrap}nav.menu .opt{display:none}.brand{letter-spacing:.12em}.hero .wrap{padding-top:64px}}
+@media (max-width:720px){nav.menu{gap:11px}nav.menu a{font-size:12.5px;white-space:nowrap}header.top .wrap{padding:0 16px}nav.menu .opt{display:none}.brand{letter-spacing:.12em}.hero .wrap{padding-top:64px}}
 /* hero */
 .hero{position:relative;overflow:hidden;background:var(--char);color:var(--ivory)}
 .hero svg.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;display:block;z-index:0;pointer-events:none}
@@ -82,8 +85,8 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--copper2);outline-offs
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top" aria-label="RPM 2050 home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#B8734A" stroke-width="1.5"/><path d="M5 18 L10 10 L13 14 L16 9 L21 18 Z" fill="#B8734A"/></svg>RPM 2050</a>
-  <nav class="menu" aria-label="Main"><a href="#companies"><span class="opt">Our </span>Companies</a><a href="#vision">Vision</a><a class="opt" href="#founder">Founder</a><a href="#contact">Contact</a><a class="opt" href="https://claude.ai/artifact/QrftBgo3ky6Fg7pzcxjmAQ" rel="noopener">Owner login</a></nav>
+  <div class="brandbox"><a class="brand" href="#top" aria-label="RPM 2050 home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#B8734A" stroke-width="1.5"/><path d="M5 18 L10 10 L13 14 L16 9 L21 18 Z" fill="#B8734A"/></svg>RPM 2050</a><a class="corp" href="https://claude.ai/artifact/QrftBgo3ky6Fg7pzcxjmAQ" rel="noopener">Corporate login</a></div>
+  <nav class="menu" aria-label="Main"><a href="#companies"><span class="opt">Our </span>Companies</a><a href="#vision">Vision</a><a class="opt" href="#founder">Founder</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -180,6 +183,6 @@ a:focus-visible,.btn:focus-visible{outline:2px solid var(--copper2);outline-offs
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 RPM 2050 · Florence, Montana</span><span>Inspired by Creation. Built with Intention. Shared with Purpose. · <a href="https://claude.ai/artifact/QrftBgo3ky6Fg7pzcxjmAQ" rel="noopener" style="color:#C9A184">Owner login</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 RPM 2050 · Florence, Montana</span><span>Inspired by Creation. Built with Intention. Shared with Purpose. · <a href="https://claude.ai/artifact/QrftBgo3ky6Fg7pzcxjmAQ" rel="noopener" style="color:#C9A184">Corporate login</a></span></div></footer>
 </body>
 </html>
