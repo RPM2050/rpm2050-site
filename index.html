@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPM 2050 | Different Businesses. One Shared Purpose.</title>
+<meta name="description" content="RPM 2050 is a family of Montana businesses built for today, for tomorrow and for generations to come.">
+<meta property="og:title" content="RPM 2050 | Different Businesses. One Shared Purpose.">
+<meta property="og:description" content="Build Businesses. Create Freedom. Leave a Legacy.">
+<link rel="canonical" href="https://rpm2050.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--char:#1B1D1F;--char2:#232629;--ink:#2A2D30;--ivory:#F4EFE6;--ivory2:#E9E2D5;--copper:#B8734A;--copper2:#D39467;--mute:#6E6A63;--line:rgba(184,115,74,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--copper)}a:hover{color:#8E5432}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.12;margin:0}
+.eyebrow{font:600 12px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--copper)}
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:rgba(27,29,31,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;font:600 15px/1 Inter,sans-serif;letter-spacing:.18em}
+.brand svg{flex:none}
+nav.menu{display:flex;gap:22px}
+nav.menu a{color:#D9D2C5;text-decoration:none;font:500 14px/1 Inter,sans-serif;letter-spacing:.04em;padding:8px 0}
+nav.menu a:hover{color:var(--copper2)}
+@media (max-width:720px){nav.menu{gap:14px}nav.menu a{font-size:13px;white-space:nowrap}nav.menu .opt{display:none}.brand{letter-spacing:.12em}.hero .wrap{padding-top:64px}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--char);color:var(--ivory)}
+.hero svg.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;display:block;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding:104px 24px 30vh}
+@media (min-width:900px){.hero .wrap{padding-bottom:300px}}
+.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:15ch}
+.hero .tag{margin:18px 0 0;font:500 clamp(15px,1.8vw,19px)/1.5 Inter,sans-serif;letter-spacing:.06em;color:var(--copper2)}
+.hero p.lead{max-width:640px;margin:26px 0 34px;color:#DED7CA;font-size:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 Inter,sans-serif;text-decoration:none;letter-spacing:.02em}
+.btn.solid{background:var(--copper);color:#fff}.btn.solid:hover{background:#A3633D;color:#fff}
+.btn.line{border:1px solid rgba(244,239,230,.45);color:var(--ivory)}.btn.line:hover{border-color:var(--copper2);color:var(--copper2)}
+/* sections */
+section.s{padding:88px 0}
+section.s.alt{background:var(--ivory2)}
+section.s.dark{background:var(--char);color:var(--ivory)}
+.s h2{font-size:clamp(32px,4.2vw,48px);margin:12px 0 18px}
+.s .intro{max-width:700px;color:var(--mute);margin:0 0 40px}
+.dark .intro{color:#CFC7B9}
+/* companies */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.co{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.co h3{font-size:25px}
+.co p{margin:0;color:#4A4741;font-size:15.5px;flex:1}
+.st{align-self:flex-start;font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.st.live{background:var(--copper);border-color:var(--copper);color:#fff}
+.co a.go{font:600 14px/1 Inter,sans-serif;text-decoration:none}
+/* mission / vision */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+@media (max-width:820px){.two{grid-template-columns:1fr;gap:36px}}
+.two h3{font-size:30px;margin:10px 0 12px;color:var(--copper2)}
+.two p{margin:0;color:#DED7CA}
+/* founder */
+.founder{max-width:720px;margin:0 auto}
+.founder h2{text-align:center}
+.letter{background:#fff;border:1px solid var(--line);border-radius:16px;padding:40px clamp(22px,5vw,56px);margin-top:28px;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;line-height:1.6;color:#2E2B27}
+.letter p{margin:0 0 16px}
+.letter .sig{margin-top:26px;font-family:Inter,sans-serif;font-size:16px;line-height:1.5}
+.letter .sig b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600}
+/* values */
+ul.values{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+ul.values li{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 15px/1 Inter,sans-serif;color:var(--ink)}
+/* closing + contact */
+.closing{max-width:760px}
+.closing p{color:#DED7CA}
+.closing .motto{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:var(--copper2);margin-top:28px}
+.contact{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between}
+.contact h2{margin:8px 0 6px}
+footer{background:#141618;color:#9C958A;font-size:13.5px;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--copper2);outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="RPM 2050 home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#B8734A" stroke-width="1.5"/><path d="M5 18 L10 10 L13 14 L16 9 L21 18 Z" fill="#B8734A"/></svg>RPM 2050</a>
+  <nav class="menu" aria-label="Main"><a href="#companies"><span class="opt">Our </span>Companies</a><a href="#vision">Vision</a><a class="opt" href="#founder">Founder</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div class="eyebrow">RPM 2050</div>
+    <h1 id="h-hero" style="margin-top:14px">Different Businesses. One Shared Purpose.</h1>
+    <p class="tag">Build Businesses. Create Freedom. Leave a Legacy.</p>
+    <p class="lead">A shared love for Montana, a passion for creating and building, and a belief in God’s purpose have brought us together to build RPM 2050 — a family of businesses designed for today, for tomorrow and for generations to come.</p>
+    <div class="btns"><a class="btn solid" href="#companies">Explore Our Companies</a><a class="btn line" href="#vision">Our Vision</a></div>
+  </div>
+  <svg class="ridge" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 260 L120 190 L230 240 L360 120 L470 210 L600 90 L720 200 L840 140 L960 230 L1090 110 L1210 210 L1330 160 L1440 220 L1440 400 L0 400 Z" fill="#2A2D30"/>
+    <path d="M0 320 L150 260 L300 300 L470 230 L640 300 L790 250 L950 310 L1120 250 L1280 300 L1440 270 L1440 400 L0 400 Z" fill="#232629"/>
+    <path d="M0 400 L0 360 C240 330 480 380 720 350 C960 320 1200 370 1440 345 L1440 400 Z" fill="#1B1D1F"/>
+    <path d="M600 90 L624 112 L612 110 L600 120 L588 108 L578 112 Z" fill="#F4EFE6" opacity=".55"/>
+    <path d="M360 120 L380 140 L369 137 L360 146 L350 136 L341 139 Z" fill="#F4EFE6" opacity=".4"/>
+    <path d="M1090 110 L1110 130 L1099 128 L1090 136 L1080 127 L1071 130 Z" fill="#F4EFE6" opacity=".45"/>
+  </svg>
+</section>
+
+<section class="s" id="companies" aria-labelledby="h-co">
+  <div class="wrap">
+    <div class="eyebrow">Our Companies</div>
+    <h2 id="h-co">A family of businesses</h2>
+    <p class="intro">Each one grows from the same roots: Montana, craftsmanship, adventure and service.</p>
+    <div class="grid">
+      <article class="co"><span class="st live">Live</span><h3>Sweeney Creek Equipment</h3><p>Practical equipment and attachments for the things you build.</p><a class="go" href="https://sce406.com">Visit sce406.com →</a></article>
+      <article class="co"><span class="st">In development</span><h3>Sweeney Creek Timber</h3><p>Reveal the natural beauty of wood through craftsmanship.</p></article>
+      <article class="co"><span class="st">In development</span><h3>Sweeney Creek Trading</h3><p>Thoughtfully curated goods for outdoor living.</p></article>
+      <article class="co"><span class="st">In development</span><h3>Sweeney Creek Chalet</h3><p>Places to reconnect and renew.</p></article>
+      <article class="co"><span class="st">Future initiative</span><h3>Sweeney Creek Outfitters</h3><p>Discover extraordinary outdoor experiences.</p></article>
+      <article class="co"><span class="st">In development</span><h3>Sweeney Creek Media</h3><p>Share the wonder of creation through storytelling.</p></article>
+      <article class="co"><span class="st">In development</span><h3>RPM 2050 Technology</h3><p>Intelligent systems that create freedom through innovation.</p></article>
+      <article class="co"><span class="st">Future initiative</span><h3>RPM 2050 Properties</h3><p>Thoughtful property development for generations.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="s dark" id="vision" aria-labelledby="h-mv">
+  <div class="wrap">
+    <div class="eyebrow">Why we build</div>
+    <h2 id="h-mv">Mission &amp; Vision</h2>
+    <div class="two">
+      <div><h3>Our Mission</h3><p>Rooted in our faith and inspired by the beauty of God's creations, we intentionally build our lives around family, craftsmanship, adventure and service. Through our businesses, we create meaningful products, share knowledge, inspire exploration and build places where people can reconnect, find renewal and strengthen relationships. We live with gratitude, create with purpose and build for generations.</p></div>
+      <div><h3>Our Vision</h3><p>To build a thriving family of businesses that creates financial independence, meaningful opportunities and the freedom to live intentionally. Beginning at Sweeney Creek and extending into the mountains of Montana, we envision beautiful places where families gather, people learn, creativity flourishes and lives are renewed. Our vision extends beyond our lifetime—to establish a lasting foundation of faith, family, opportunity and belonging for generations to come.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="founder" aria-labelledby="h-f">
+  <div class="wrap founder">
+    <div class="eyebrow" style="text-align:center">From the founder</div>
+    <h2 id="h-f" style="margin-top:12px">Building More Than Businesses</h2>
+    <div class="letter">
+      <p>I’ve always believed there’s more to life than simply making a living.</p>
+      <p>Life’s a journey. It’s about the people we meet, the experiences we have, the things we learn and what we choose to do with the opportunities God puts in front of us.</p>
+      <p>I love building things. I love taking an idea, seeing what it could become and figuring out how to make it happen. But the older I get, the more I realize that some of the most important things we build aren’t things at all.</p>
+      <p>They’re relationships, opportunities, confidence, knowledge and experiences.</p>
+      <p>I believe some of our greatest growth comes through our greatest challenges. We don’t always get to choose the circumstances we face, but we do have a choice in what we do with them.</p>
+      <p>RPM 2050 is about looking forward. It’s about creating meaningful businesses, finding better ways to do things, working with good people and building something that will continue to make a difference long after we’re gone.</p>
+      <p>I want to enjoy the journey, keep learning, have a few more adventures and share as much goodness as I can along the way.</p>
+      <p>Success, to me, is about more than what we’ve accomplished. It’s about who we’ve become and what we’ve helped others become.</p>
+      <p>Let’s build something that matters.</p>
+      <div class="sig"><b>Rob Allen</b>Founder, RPM 2050</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" aria-labelledby="h-v">
+  <div class="wrap">
+    <div class="eyebrow">What guides us</div>
+    <h2 id="h-v">Our Values</h2>
+    <ul class="values"><li>Faith</li><li>Gratitude</li><li>Craftsmanship</li><li>Adventure</li><li>Integrity</li><li>Self-sufficiency</li><li>Family</li><li>Service</li><li>Stewardship</li></ul>
+  </div>
+</section>
+
+<section class="s dark" aria-labelledby="h-c">
+  <div class="wrap closing">
+    <div class="eyebrow">Looking ahead</div>
+    <h2 id="h-c">We're just getting started.</h2>
+    <p>We don't know exactly where every road will lead, and that's part of the adventure. What we do know is that we'll keep dreaming, building, learning and looking for ways to make a difference. One opportunity at a time.</p>
+    <p>Let's build something that matters.</p>
+    <p class="motto">Inspired by Creation. Built with Intention. Shared with Purpose.</p>
+    <p>— Rob &amp; Pamela Allen<br><span style="color:#A39C90;font-size:15px">Pamela leads relationships and community across our businesses.</span></p>
+  </div>
+</section>
+
+<section class="s alt" id="contact" aria-labelledby="h-ct">
+  <div class="wrap contact">
+    <div><div class="eyebrow">Contact</div><h2 id="h-ct">Let's talk</h2><p style="margin:0;color:var(--mute)">Florence, Montana</p></div>
+    <div class="btns"><a class="btn solid" href="mailto:rob@rpm2050.com">rob@rpm2050.com</a><a class="btn line" style="color:var(--ink);border-color:var(--line)" href="https://sce406.com">Equipment: sce406.com</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 RPM 2050 · Florence, Montana</span><span>Inspired by Creation. Built with Intention. Shared with Purpose.</span></div></footer>
+</body>
+</html>
