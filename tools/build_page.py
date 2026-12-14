@@ -12,14 +12,16 @@ def pic(name,alt,sizes="100vw",widths=(720,1200,2400),eager=False,lazy=True,data
     return f'<picture><source type="image/webp" {a}="{ws}" sizes="{sizes}"><img {"data-src" if data else "src"}="{src}" {a}="{js}" sizes="{sizes}" alt="{alt}" {"fetchpriority=high" if eager else ("loading=lazy" if lazy else "")} decoding="async"></picture>'
 # hero sequence: Bitterroot scenery + our own equipment photos
 SL=[("hero","Golden cottonwoods below the Bitterroot Mountains near Florence, Montana",(720,1200,2400),"Bitterroot Valley near Florence · Photo: U.S. Forest Service, Roger Peterson"),
-    ("own-skids","Mini skid steers below the Bitterroot Mountains in Florence, Montana",(720,1200,1672),"Sweeney Creek Equipment, Florence · our photo"),
+    ("slide-hands","Rob and Pamela holding hands on a hillside at golden hour",(720,1200,2048),"Rob & Pamela · family photo, used with permission"),
     ("vision","Autumn cottonwoods reflected in the Bitterroot River near Florence",(720,1200,2400),"Bitterroot River, Florence · Photo: U.S. Forest Service, Roger Peterson"),
-    ("own-haul","Our work truck hauling equipment in the Bitterroot Valley",(720,1200,1672),"Sweeney Creek Equipment · our photo"),
+    ("slide-haul","Rob and Pamela with their flatbed and trailer hauling equipment on a mountain pass",(720,1200,2400),"Bringing equipment home · our photo"),
     ("innovation","Trapper Peak in the Bitterroot Mountains",(720,1200,2400),"Trapper Peak · Photo: U.S. Forest Service, Roger Peterson")]
+VID='<div class="slide vslide" data-credit="Sweeney Creek Equipment · our video"><video muted loop playsinline preload="none" poster="media/clip-skid-poster.jpg" aria-label="Pamela operating an orange mini skid steer"><source src="media/clip-skid.mp4" type="video/mp4"></video></div>'
 slides="\n".join(f'<div class="slide{" on" if k==0 else ""}" data-credit="{c}">{pic(n,a,widths=w,eager=k==0,lazy=False,data=k>0)}</div>' for k,(n,a,w,c) in enumerate(SL))
-dots="".join(f'<span{" class=on" if k==0 else ""}></span>' for k in range(len(SL)))
+slides=slides.replace('</div>\n',f'</div>\n{VID}\n',1)
+dots="".join(f'<span{" class=on" if k==0 else ""}></span>' for k in range(len(SL)))+'<span class="vdot"></span>'
 # company cards
-CARD={"Sweeney Creek Equipment":("sce","card-sce","Our equipment · Florence",True),
+CARD={"Sweeney Creek Equipment":("sce","card-sce2","Our equipment · Florence",True),
 "Sweeney Creek Timber":("timber","card-timber","Bitterroot National Forest · USFS",False),
 "Sweeney Creek Trading":("trading","card-trading","Bitterroot River · USFS",False),
 "Sweeney Creek Chalet":("chalet","card-chalet","Lake Como, Bitterroot · USFS",False),
@@ -31,14 +33,14 @@ def card(s,n,d):
     k,img,cap,own=CARD[n]; pre,last=(n.rsplit(' ',1) if not n.startswith('RPM') else ('RPM 2050',n[9:]))
     title=(f'{SCE}<h3><span class="vh">Sweeney Creek </span>Equipment</h3>' if k=="sce" else f'<span class="kick">{pre}</span><h3>{last}</h3>')
     link='<a class="go" href="https://sce406.com">Visit sce406.com<span aria-hidden="true"> →</span></a>' if k=="sce" else ''
-    alt=("Our mini skid steers in Florence, Montana" if own else f"Bitterroot scenery representing {n}")
+    alt=("Pamela with an orange mini skid steer at Sweeney Creek Equipment" if own else f"Bitterroot scenery representing {n}")
     return f'''<article class="co" data-st="{ST[s][0]}" style="--acc:var(--c-{k})"><div class="ph">{pic(img,alt,sizes="(max-width:860px) 50vw, 300px",widths=(800,))}<span class="st {ST[s][0]}">{ST[s][1]}</span><span class="pc">{cap}</span></div><div class="bd">{title}<p>{d}</p>{link}</div></article>'''
 cards="\n".join(card(*c) for c in C['cos'])
 cnt={k:sum(1 for s,_,_ in C['cos'] if ST[s][0]==k) for k in ("live","dev","future")}
 # RPM in Motion: owner-approved entries only on the live site; preview shows drafts flagged for Rob
-MOTION=[dict(meta="December 2026 · Business development",title="Sweeney Creek Equipment is live",body="SCE406.com now shows the equipment, carts and attachments we have in Florence, Montana.",img="card-sce",alt="Our mini skid steers in Florence",link=("https://sce406.com","Visit sce406.com"),concept=False),
- dict(meta="Sweeney Creek Equipment",title="Hauled, checked and ready to work",body="Machines and attachments brought home to the Bitterroot Valley before they're listed.",img="card-haul",alt="Our truck and trailer with equipment in the Bitterroot Valley",link=("https://sce406.com","See what's in stock"),concept=False),
- dict(meta="Sweeney Creek Timber · In development",title="From timber to possibility",body="The next company taking shape at Sweeney Creek.",img="card-timber",alt="Bitterroot timber (scenery, not our operation)",link=None,concept=True)]
+MOTION=[dict(meta="December 2026 · Business development",title="Sweeney Creek Equipment is live",body="SCE406.com now shows the equipment, carts and attachments we have in Florence, Montana.",img="card-sce2",alt="Pamela with an orange mini skid steer",link=("https://sce406.com","Visit sce406.com"),concept=False),
+ dict(meta="Sweeney Creek Equipment",title="Hauled, checked and ready to work",body="Machines and attachments brought home to the Bitterroot Valley before they're listed.",img="card-haul2",alt="Rob and Pamela with the flatbed and trailer loaded with equipment",link=("https://sce406.com","See what's in stock"),concept=False),
+ dict(meta="Sweeney Creek Timber · In development",title="From timber to possibility",body="The next company taking shape at Sweeney Creek.",img="card-lumber",alt="Rob and Pamela beside a flatbed loaded with lumber",link=None,concept=False)]
 def mi(m):
     return f'''<article class="mi"><div class="ph">{pic(m["img"],m["alt"],sizes="(max-width:860px) 82vw, 380px",widths=(800,))}{'<span class="concept">Future concept</span>' if m["concept"] else ''}</div><div class="bd"><span class="draft">Draft – awaiting Rob's approval</span><span class="meta">{m["meta"]}</span><h3>{m["title"]}</h3><p>{m["body"]}</p>{f'<a class="go" href="{m["link"][0]}">{m["link"][1]} →</a>' if m["link"] else ''}</div></article>'''
 motion="\n".join(mi(m) for m in MOTION)
@@ -150,6 +152,7 @@ page=f'''<!doctype html>
  <div class="wrap closing reveal">
   <div class="eyebrow">Looking ahead</div>
   <h2 id="h-c">We're just getting started.</h2>
+  <div class="adv">{pic("adv-valley","Rob and Pamela on a trail above a wide valley",sizes="(max-width:860px) 45vw, 260px",widths=(720,))}{pic("adv-lake","Rob and Pamela at an overlook above a mountain lake",sizes="(max-width:860px) 45vw, 260px",widths=(720,1200))}</div>
   <p>{C['closing']}</p>
   <p>Let's build something that matters.</p>
   <p class="motto">Inspired by Creation. Built with Intention. Shared with Purpose.</p>
@@ -171,7 +174,7 @@ page=f'''<!doctype html>
  <details><summary>Photo credits</summary><ul>
   <li>Bitterroot Valley near Florence, Bitterroot River (Florence, Victor), Trapper Peak, Bitterroot Valley near Darby – U.S. Forest Service Northern Region photos by Roger Peterson; Bitterroot sunset, Lake Como and Trapper Bunkhouse timber – U.S. Forest Service Northern Region; Burnt Fork Creek – U.S. Fish &amp; Wildlife Service. Public domain, via <a href="https://commons.wikimedia.org/wiki/Category:Bitterroot_Valley">Wikimedia Commons</a>.</li>
   <li>January Ice Fog, Lee Metcalf National Wildlife Refuge – Bob Danley / USFWS, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:January_Ice_Fog_(8662560141).jpg">Wikimedia Commons</a>.</li>
-  <li>Founder photo – Rob Allen. Equipment photos – Sweeney Creek Equipment, Florence, Montana.</li>
+  <li>Founder, family, equipment and adventure photos and video – Rob &amp; Pamela Allen and family, used with permission.</li>
   <li>Company card photos other than Sweeney Creek Equipment show Bitterroot scenery, not company property or operations.</li>
   <li>Fonts: Cormorant Garamond and Inter, SIL Open Font License.</li></ul></details>
 </div></footer>
@@ -186,11 +189,13 @@ mb.addEventListener('click',function(){{setOpen(!hd.classList.contains('open'))}
 nav.querySelectorAll('a').forEach(function(a){{a.addEventListener('click',function(){{setOpen(false)}})}});
 addEventListener('keydown',function(e){{if(e.key==='Escape'&&hd.classList.contains('open')){{setOpen(false);mb.focus();}}}});
 /* hero slideshow: gentle crossfade, pause control, no motion when reduced motion is set */
+if(!matchMedia('(max-width:860px)').matches){{document.querySelectorAll('.vslide,.vdot').forEach(function(e){{e.remove()}})}}
 var sl=[].slice.call(document.querySelectorAll('.slide')),ds=[].slice.call(document.querySelectorAll('.dots span')),cr=document.getElementById('hcredit'),hp=document.getElementById('hp'),i=0,t=null;
 function load(s){{s.querySelectorAll('[data-srcset]').forEach(function(e){{e.setAttribute('srcset',e.dataset.srcset);e.removeAttribute('data-srcset')}});s.querySelectorAll('[data-src]').forEach(function(e){{e.src=e.dataset.src;e.removeAttribute('data-src')}});}}
-function go(n){{sl[i].classList.remove('on');ds[i].classList.remove('on');i=(n+sl.length)%sl.length;load(sl[i]);sl[i].classList.add('on');ds[i].classList.add('on');cr.textContent=sl[i].dataset.credit;load(sl[(i+1)%sl.length]);}}
-function play(){{stop();t=setInterval(function(){{go(i+1)}},7000);hp.setAttribute('aria-pressed','false');hp.setAttribute('aria-label','Pause slideshow');hp.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';}}
-function stop(){{if(t)clearInterval(t);t=null;hp.setAttribute('aria-pressed','true');hp.setAttribute('aria-label','Play slideshow');hp.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';}}
+function vid(s,on){{var v=s.querySelector('video');if(!v)return;if(on){{v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){{}})}}else v.pause()}}
+function go(n){{vid(sl[i],false);sl[i].classList.remove('on');ds[i].classList.remove('on');i=(n+sl.length)%sl.length;load(sl[i]);sl[i].classList.add('on');ds[i].classList.add('on');cr.textContent=sl[i].dataset.credit;if(t)vid(sl[i],true);load(sl[(i+1)%sl.length]);}}
+function play(){{stop();t=setInterval(function(){{go(i+1)}},7000);vid(sl[i],true);hp.setAttribute('aria-pressed','false');hp.setAttribute('aria-label','Pause slideshow');hp.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';}}
+function stop(){{if(t)clearInterval(t);t=null;vid(sl[i],false);hp.setAttribute('aria-pressed','true');hp.setAttribute('aria-label','Play slideshow');hp.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';}}
 hp.addEventListener('click',function(){{t?stop():play()}});
 document.addEventListener('visibilitychange',function(){{if(document.hidden&&t){{clearInterval(t);t=-1}}else if(t===-1)play()}});
 if(rm)stop();else addEventListener('load',function(){{load(sl[1]);play()}});
