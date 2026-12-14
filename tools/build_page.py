@@ -42,7 +42,7 @@ MOTION=[dict(meta="December 2026 · Business development",title="Sweeney Creek E
  dict(meta="Sweeney Creek Equipment",title="Hauled, checked and ready to work",body="Machines and attachments brought home to the Bitterroot Valley before they're listed.",img="card-haul2",alt="Rob and Pamela with the flatbed and trailer loaded with equipment",link=("https://sce406.com","See what's in stock"),concept=False),
  dict(meta="Sweeney Creek Timber · In development",title="From timber to possibility",body="The next company taking shape at Sweeney Creek.",img="card-lumber",alt="Rob and Pamela beside a flatbed loaded with lumber",link=None,concept=False)]
 def mi(m):
-    return f'''<article class="mi"><div class="ph">{pic(m["img"],m["alt"],sizes="(max-width:860px) 82vw, 380px",widths=(800,))}{'<span class="concept">Future concept</span>' if m["concept"] else ''}</div><div class="bd"><span class="draft">Draft – awaiting Rob's approval</span><span class="meta">{m["meta"]}</span><h3>{m["title"]}</h3><p>{m["body"]}</p>{f'<a class="go" href="{m["link"][0]}">{m["link"][1]} →</a>' if m["link"] else ''}</div></article>'''
+    return f'''<article class="mi"><div class="ph">{pic(m["img"],m["alt"],sizes="(max-width:860px) 82vw, 380px",widths=(800,))}{'<span class="concept">Future concept</span>' if m["concept"] else ''}</div><div class="bd"><span class="meta">{m["meta"]}</span><h3>{m["title"]}</h3><p>{m["body"]}</p>{f'<a class="go" href="{m["link"][0]}">{m["link"][1]} →</a>' if m["link"] else ''}</div></article>'''
 motion="\n".join(mi(m) for m in MOTION)
 # founder: full letter preserved; first four paragraphs shown, rest behind "Read the full letter"
 paras=re.findall(r'<p>.*?</p>',C['letter'],re.S); first="\n".join(paras[:4]); rest="\n".join(paras[4:])
@@ -63,7 +63,13 @@ page=f'''<!doctype html>
 <title>RPM 2050 | Different Businesses. One Shared Purpose.</title>
 <meta name="description" content="RPM 2050 is a Montana family of businesses rooted at Sweeney Creek in Florence – equipment, timber, trading, hospitality, media and technology. Build Businesses. Create Freedom. Leave a Legacy.">
 <link rel="canonical" href="https://rpm2050.com/"><meta name="theme-color" content="#17191B">
-<meta property="og:title" content="RPM 2050 | Different Businesses. One Shared Purpose."><meta property="og:image" content="https://rpm2050.com/img/photo/hero-1200.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RPM 2050"><meta property="og:url" content="https://rpm2050.com/">
+<meta property="og:title" content="RPM 2050 | Different Businesses. One Shared Purpose.">
+<meta property="og:description" content="A Montana family of businesses rooted at Sweeney Creek in Florence. Build Businesses. Create Freedom. Leave a Legacy.">
+<meta property="og:image" content="https://rpm2050.com/img/photo/hero-1200.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="736"><meta property="og:image:alt" content="Golden cottonwoods below the Bitterroot Mountains near Florence, Montana">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"RPM 2050","url":"https://rpm2050.com/","email":"rob@rpm2050.com","founder":{{"@type":"Person","name":"Rob Allen"}},"address":{{"@type":"PostalAddress","addressLocality":"Florence","addressRegion":"MT","addressCountry":"US"}},"subOrganization":[{{"@type":"Organization","name":"Sweeney Creek Equipment","url":"https://sce406.com/"}}]}}</script>
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/photo/hero-1200.webp" imagesrcset="img/photo/hero-720.webp 720w, img/photo/hero-1200.webp 1200w, img/photo/hero-2400.webp 2400w" imagesizes="100vw" type="image/webp">
 <link rel="stylesheet" href="assets/rpm2050.css">

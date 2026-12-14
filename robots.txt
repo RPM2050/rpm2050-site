@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rpm2050.com/sitemap.xml
