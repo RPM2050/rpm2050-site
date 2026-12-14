@@ -13,7 +13,8 @@
     "https://sce406.com",
     "Visit sce406.com"
    ],
-   "published": true
+   "published": true,
+   "kind": "completed"
   },
   {
    "id": "M-002",
@@ -27,7 +28,8 @@
     "https://sce406.com",
     "See what's in stock"
    ],
-   "published": true
+   "published": true,
+   "kind": "completed"
   },
   {
    "id": "M-003",
@@ -38,7 +40,8 @@
    "img": "card-lumber",
    "alt": "Rob and Pamela beside a flatbed loaded with lumber",
    "link": null,
-   "published": true
+   "published": true,
+   "kind": "future"
   }
  ]
 }

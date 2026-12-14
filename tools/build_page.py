@@ -27,14 +27,15 @@ dots="".join(f'<button type="button" class="dot{" on" if k==0 else ""}" aria-lab
 # company cards
 CARD={"Sweeney Creek Equipment":("sce","card-sce2","Our equipment · Florence",True),
 "Sweeney Creek Timber":("timber","card-timber","Bitterroot National Forest · USFS",False),
-"Sweeney Creek Trading":("trading","card-trading","Bitterroot River · USFS",False),
-"Sweeney Creek Chalet":("chalet","card-chalet","Lake Como, Bitterroot · USFS",False),
+"Sweeney Creek Trading Company":("trading","card-trading","Bitterroot River · USFS",False),
+"The Chalet at Sweeney Creek":("chalet","card-chalet","Lake Como, Bitterroot · USFS",False),
 "Sweeney Creek Outfitters":("outfitters","card-outfitters","Trapper Peak · USFS",False),
 "Sweeney Creek Media":("media","card-media","Bitterroot River · USFWS",False),
 "RPM 2050 Technology":("tech","card-tech","Lee Metcalf Refuge · USFWS",False),
 "RPM 2050 Properties":("properties","card-properties","Bitterroot Valley · USFS",False)}
+SPLIT={'Sweeney Creek Trading Company':('Sweeney Creek','Trading Company'),'The Chalet at Sweeney Creek':('Sweeney Creek','The Chalet')}
 def card(s,n,d):
-    k,img,cap,own=CARD[n]; pre,last=(n.rsplit(' ',1) if not n.startswith('RPM') else ('RPM 2050',n[9:]))
+    k,img,cap,own=CARD[n]; pre,last=SPLIT.get(n) or (n.rsplit(' ',1) if not n.startswith('RPM') else ('RPM 2050',n[9:]))
     title=(f'{SCE}<h3><span class="vh">Sweeney Creek </span>Equipment</h3>' if k=="sce" else f'<span class="kick">{pre}</span><h3>{last}</h3>')
     link='<a class="go" href="https://sce406.com">Visit sce406.com<span aria-hidden="true"> →</span></a>' if k=="sce" else ''
     alt=("Pamela with an orange mini skid steer at Sweeney Creek Equipment" if own else f"Bitterroot scenery representing {n}")
@@ -44,7 +45,7 @@ cnt={k:sum(1 for s,_,_ in C['cos'] if ST[s][0]==k) for k in ("live","dev","futur
 # RPM in Motion: owner-approved entries only on the live site; preview shows drafts flagged for Rob
 MOTION=[dict(e,concept=False) for e in json.load(open('content/motion.json'))['entries'] if e.get('published')]
 def mi(m):
-    return f'''<article class="mi"><div class="ph">{pic(m["img"],m["alt"],sizes="(max-width:860px) 82vw, 380px",widths=(800,))}{'<span class="concept">Future concept</span>' if m["concept"] else ''}</div><div class="bd"><span class="meta">{m["meta"]}</span><h3>{m["title"]}</h3><p>{m["body"]}</p>{f'<a class="go" href="{m["link"][0]}">{m["link"][1]} →</a>' if m["link"] else ''}</div></article>'''
+    return f'''<article class="mi"><div class="ph">{pic(m["img"],m["alt"],sizes="(max-width:860px) 82vw, 380px",widths=(800,))}{'<span class="concept">Future concept</span>' if m["concept"] else ''}</div><div class="bd"><span class="kind {m.get('kind','completed')}">{'Coming next' if m.get('kind')=='future' else 'Completed'}</span><span class="meta">{m["meta"]}</span><h3>{m["title"]}</h3><p>{m["body"]}</p>{f'<a class="go" href="{m["link"][0]}">{m["link"][1]} →</a>' if m["link"] else ''}</div></article>'''
 motion="\n".join(mi(m) for m in MOTION)
 # founder: full letter preserved; first four paragraphs shown, rest behind "Read the full letter"
 paras=re.findall(r'<p>.*?</p>',C['letter'],re.S); _k=[j for j,x in enumerate(paras) if 'enjoy the journey' in x][0]; paras.insert(_k+1,PAM); first="\n".join(paras[:4]); rest="\n".join(paras[4:])
@@ -165,6 +166,7 @@ page=f'''<!doctype html>
   <p>{C['closing']}</p>
   <p>Let's build something that matters.</p>
   <p class="motto">Inspired by Creation. Built with Intention. Shared with Purpose.</p>
+  <p class="together">{C['together']}</p>
   <p class="whoc">Rob &amp; Pamela Allen</p>
  </div>
  <p class="credit">Bitterroot sunset · Photo: U.S. Forest Service</p>

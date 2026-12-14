@@ -215,3 +215,9 @@ footer details li{margin:4px 0}
  .hero .wrap{padding-bottom:116px}
  .hero > .credit{bottom:68px;right:14px;left:14px;max-width:none;text-align:right}
 }
+
+/* v2.5: closing statement + Motion completed/coming-next chips */
+.closing .together{max-width:46rem;margin:22px auto 0;font:500 italic clamp(19px,2vw,23px)/1.5 var(--serif);color:#fff}
+.mi .kind{align-self:flex-start;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:8px}
+.mi .kind.completed{background:#E3EFE7;color:#22553A}
+.mi .kind.future{background:#F3E6D8;color:#7A4524}
