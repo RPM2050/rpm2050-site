@@ -21,3 +21,11 @@ people or operations. Scenery on a company card is captioned as scenery.
 
 ## Reuse on another site
 Copy assets/rpm2050.css + fonts/, override the accent token, keep the media pipeline and credit rules.
+
+## Inquiries (today and later)
+- Contact buttons carry `data-inquiry="general|partnership"`. Today they open the visitor's email app (nothing is sent until the visitor presses Send).
+- Later, a connected inquiry form can attach to the same buttons and post into the RPM Command Center intake, without changing the page design.
+
+## RPM in Motion
+- Entries live in `content/motion.json` (id, date, title, body, photo, link, published). Only `published: true` entries appear.
+- Rob approves each entry. Later the RPM Command Center can write this file instead of hand edits.

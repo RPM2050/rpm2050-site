@@ -1,0 +1,44 @@
+{
+ "_note": "RPM in Motion entries. Only entries with published=true appear on the site. Rob approves each entry; future source: RPM Command Center.",
+ "entries": [
+  {
+   "id": "M-001",
+   "date": "2026-12",
+   "meta": "December 2026 · Business development",
+   "title": "Sweeney Creek Equipment is live",
+   "body": "SCE406.com now shows the equipment, carts and attachments we have in Florence, Montana.",
+   "img": "card-sce2",
+   "alt": "Pamela with an orange mini skid steer",
+   "link": [
+    "https://sce406.com",
+    "Visit sce406.com"
+   ],
+   "published": true
+  },
+  {
+   "id": "M-002",
+   "date": "2026-06",
+   "meta": "Sweeney Creek Equipment",
+   "title": "Hauled, checked and ready to work",
+   "body": "Machines and attachments brought home to the Bitterroot Valley before they're listed.",
+   "img": "card-haul2",
+   "alt": "Rob and Pamela with the flatbed and trailer loaded with equipment",
+   "link": [
+    "https://sce406.com",
+    "See what's in stock"
+   ],
+   "published": true
+  },
+  {
+   "id": "M-003",
+   "date": "2026-05",
+   "meta": "Sweeney Creek Timber · In development",
+   "title": "From timber to possibility",
+   "body": "The next company taking shape at Sweeney Creek.",
+   "img": "card-lumber",
+   "alt": "Rob and Pamela beside a flatbed loaded with lumber",
+   "link": null,
+   "published": true
+  }
+ ]
+}

@@ -1,7 +1,10 @@
 import ast,re
-C=ast.literal_eval(open('/tmp/copy.py').read())
+import json,os
+ROOT=os.getcwd()
+C=json.load(open('content/copy.json'))
+PAM='<p>My wife, Pamela, helps keep me grounded and reminds me of what matters most. Together, we share a love for adventure, Montana’s extraordinary beauty and living a life filled with purpose.</p>'
 LOGIN="https://claude.ai/artifact/QrftBgo3ky6Fg7pzcxjmAQ"
-SCE=open('/tmp/sce406.svg').read().replace('<svg ','<svg class="sce406" ',1)
+SCE=open('assets/sce406.svg').read().replace('<svg ','<svg class="sce406" ',1)
 LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
 EMB='<svg class="emb" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M7 27l8-11 5 6 4-7 9 12z"/></svg>'
 ST={"Live":("live","Live"),"In development":("dev","In development"),"Future initiative":("future","Future initiative")}
@@ -19,7 +22,8 @@ SL=[("hero","Golden cottonwoods below the Bitterroot Mountains near Florence, Mo
 VID='<div class="slide vslide" data-credit="Sweeney Creek Equipment · our video"><video muted loop playsinline preload="none" poster="media/clip-skid-poster.jpg" aria-label="Pamela operating an orange mini skid steer"><source src="media/clip-skid.mp4" type="video/mp4"></video></div>'
 slides="\n".join(f'<div class="slide{" on" if k==0 else ""}" data-credit="{c}">{pic(n,a,widths=w,eager=k==0,lazy=False,data=k>0)}</div>' for k,(n,a,w,c) in enumerate(SL))
 slides=slides.replace('</div>\n',f'</div>\n{VID}\n',1)
-dots="".join(f'<span{" class=on" if k==0 else ""}></span>' for k in range(len(SL)))+'<span class="vdot"></span>'
+NS=len(SL)+1
+dots="".join(f'<button type="button" class="dot{" on" if k==0 else ""}" aria-label="Show photo {k+1} of {NS}"{" aria-current=true" if k==0 else ""}></button>' for k in range(NS))
 # company cards
 CARD={"Sweeney Creek Equipment":("sce","card-sce2","Our equipment · Florence",True),
 "Sweeney Creek Timber":("timber","card-timber","Bitterroot National Forest · USFS",False),
@@ -38,14 +42,12 @@ def card(s,n,d):
 cards="\n".join(card(*c) for c in C['cos'])
 cnt={k:sum(1 for s,_,_ in C['cos'] if ST[s][0]==k) for k in ("live","dev","future")}
 # RPM in Motion: owner-approved entries only on the live site; preview shows drafts flagged for Rob
-MOTION=[dict(meta="December 2026 · Business development",title="Sweeney Creek Equipment is live",body="SCE406.com now shows the equipment, carts and attachments we have in Florence, Montana.",img="card-sce2",alt="Pamela with an orange mini skid steer",link=("https://sce406.com","Visit sce406.com"),concept=False),
- dict(meta="Sweeney Creek Equipment",title="Hauled, checked and ready to work",body="Machines and attachments brought home to the Bitterroot Valley before they're listed.",img="card-haul2",alt="Rob and Pamela with the flatbed and trailer loaded with equipment",link=("https://sce406.com","See what's in stock"),concept=False),
- dict(meta="Sweeney Creek Timber · In development",title="From timber to possibility",body="The next company taking shape at Sweeney Creek.",img="card-lumber",alt="Rob and Pamela beside a flatbed loaded with lumber",link=None,concept=False)]
+MOTION=[dict(e,concept=False) for e in json.load(open('content/motion.json'))['entries'] if e.get('published')]
 def mi(m):
     return f'''<article class="mi"><div class="ph">{pic(m["img"],m["alt"],sizes="(max-width:860px) 82vw, 380px",widths=(800,))}{'<span class="concept">Future concept</span>' if m["concept"] else ''}</div><div class="bd"><span class="meta">{m["meta"]}</span><h3>{m["title"]}</h3><p>{m["body"]}</p>{f'<a class="go" href="{m["link"][0]}">{m["link"][1]} →</a>' if m["link"] else ''}</div></article>'''
 motion="\n".join(mi(m) for m in MOTION)
 # founder: full letter preserved; first four paragraphs shown, rest behind "Read the full letter"
-paras=re.findall(r'<p>.*?</p>',C['letter'],re.S); first="\n".join(paras[:4]); rest="\n".join(paras[4:])
+paras=re.findall(r'<p>.*?</p>',C['letter'],re.S); _k=[j for j,x in enumerate(paras) if 'enjoy the journey' in x][0]; paras.insert(_k+1,PAM); first="\n".join(paras[:4]); rest="\n".join(paras[4:])
 # innovation network illustration (public, no data)
 import math
 names=["Equipment","Timber","Trading","Chalet","Outfitters","Media","Technology","Properties"]
@@ -92,7 +94,7 @@ page=f'''<!doctype html>
   <p class="lead">{C['lead']}</p>
   <div class="btns"><a class="btn solid" href="#companies">Explore Our Companies</a><a class="btn line" href="#vision">Our Vision</a></div>
  </div>
- <div class="hctl"><button type="button" id="hp" aria-pressed="false" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button><div class="dots" aria-hidden="true">{dots}</div></div>
+ <div class="hctl"><button type="button" id="hp" aria-pressed="false" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button><button type="button" id="hprev" class="hpn" aria-label="Previous photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="dots" role="group" aria-label="Choose a photo">{dots}</div><button type="button" id="hnext" class="hpn" aria-label="Next photo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
  <p class="credit" id="hcredit">{SL[0][3]}</p>
 </section>
 
@@ -124,12 +126,12 @@ page=f'''<!doctype html>
 </section>
 
 <section class="s" id="founder" aria-labelledby="h-f"><div class="wrap fd">
- <div class="fq reveal"><div class="eyebrow">From the founder</div><h2 id="h-f">Building More Than Businesses</h2><figure class="fph">{pic("founder","Rob Allen smiling beside a mountain river",sizes="(max-width:1080px) 100vw, 460px",widths=(720,1200))}</figure><blockquote>“Let’s build something that matters.”</blockquote><div class="rule"></div><div class="who"><b>Rob Allen</b>Founder, RPM 2050 · Florence, Montana</div></div>
+ <div class="fq reveal"><div class="eyebrow">From the founder</div><h2 id="h-f">Building More Than Businesses</h2><figure class="fph">{pic("founder","Rob Allen smiling beside a mountain river",sizes="(max-width:1080px) 100vw, 460px",widths=(720,1200))}</figure><blockquote>“Let’s build something that matters.”</blockquote><div class="rule"></div><div class="who"><b>Rob Allen</b>Founder &amp; Owner, RPM 2050 · Florence, Montana</div></div>
  <div class="letter reveal">
 {first}
   <div id="rest" hidden>
 {rest}
-  <div class="sig"><b>Rob Allen</b>Founder, RPM 2050</div>
+  <div class="sig"><b>Rob Allen</b>Founder &amp; Owner, RPM 2050</div>
   </div>
   <button class="more" id="more" type="button" aria-expanded="false" aria-controls="rest">Read the full letter</button>
  </div>
@@ -169,9 +171,9 @@ page=f'''<!doctype html>
 
 <section class="s" id="contact" aria-labelledby="h-ct"><div class="wrap ct reveal">
  <div><div class="eyebrow">Contact</div><h2 id="h-ct">Let's talk</h2><p>Florence, Montana</p>
-  <div class="btns"><a class="btn solid" href="mailto:rob@rpm2050.com">rob@rpm2050.com</a><a class="btn dark" href="https://sce406.com">Equipment: sce406.com</a></div></div>
+  <div class="btns"><a class="btn solid" href="mailto:rob@rpm2050.com" data-inquiry="general">rob@rpm2050.com</a><a class="btn dark" href="https://sce406.com">Equipment: sce406.com</a></div></div>
  <div class="ctc"><h3>Partnerships</h3><p style="margin:0">Interested in working with RPM 2050 or one of our companies? Send a partnership inquiry.</p>
-  <div class="btns"><a class="btn dark" href="{PART}">Partnership inquiry</a></div><p style="font-size:13.5px">Opens your email app with a short form filled in – press Send to reach us.</p></div>
+  <div class="btns"><a class="btn dark" href="{PART}" data-inquiry="partnership">Partnership inquiry</a></div><p style="font-size:13.5px">Opens your email app with a short form filled in – press Send to reach us.</p></div>
 </div></section>
 </main>
 <footer><div class="wrap">
@@ -195,14 +197,16 @@ mb.addEventListener('click',function(){{setOpen(!hd.classList.contains('open'))}
 nav.querySelectorAll('a').forEach(function(a){{a.addEventListener('click',function(){{setOpen(false)}})}});
 addEventListener('keydown',function(e){{if(e.key==='Escape'&&hd.classList.contains('open')){{setOpen(false);mb.focus();}}}});
 /* hero slideshow: gentle crossfade, pause control, no motion when reduced motion is set */
-if(!matchMedia('(max-width:860px)').matches){{document.querySelectorAll('.vslide,.vdot').forEach(function(e){{e.remove()}})}}
-var sl=[].slice.call(document.querySelectorAll('.slide')),ds=[].slice.call(document.querySelectorAll('.dots span')),cr=document.getElementById('hcredit'),hp=document.getElementById('hp'),i=0,t=null;
+var sl=[].slice.call(document.querySelectorAll('.slide')),ds=[].slice.call(document.querySelectorAll('.dots .dot')),cr=document.getElementById('hcredit'),hp=document.getElementById('hp'),i=0,t=null;
 function load(s){{s.querySelectorAll('[data-srcset]').forEach(function(e){{e.setAttribute('srcset',e.dataset.srcset);e.removeAttribute('data-srcset')}});s.querySelectorAll('[data-src]').forEach(function(e){{e.src=e.dataset.src;e.removeAttribute('data-src')}});}}
 function vid(s,on){{var v=s.querySelector('video');if(!v)return;if(on){{v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){{}})}}else v.pause()}}
-function go(n){{vid(sl[i],false);sl[i].classList.remove('on');ds[i].classList.remove('on');i=(n+sl.length)%sl.length;load(sl[i]);sl[i].classList.add('on');ds[i].classList.add('on');cr.textContent=sl[i].dataset.credit;if(t)vid(sl[i],true);load(sl[(i+1)%sl.length]);}}
+function go(n){{vid(sl[i],false);sl[i].classList.remove('on');ds[i].classList.remove('on');ds[i].removeAttribute('aria-current');i=(n+sl.length)%sl.length;load(sl[i]);sl[i].classList.add('on');ds[i].classList.add('on');ds[i].setAttribute('aria-current','true');cr.textContent=sl[i].dataset.credit;if(t)vid(sl[i],true);load(sl[(i+1)%sl.length]);}}
 function play(){{stop();t=setInterval(function(){{go(i+1)}},7000);vid(sl[i],true);hp.setAttribute('aria-pressed','false');hp.setAttribute('aria-label','Pause slideshow');hp.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';}}
 function stop(){{if(t)clearInterval(t);t=null;vid(sl[i],false);hp.setAttribute('aria-pressed','true');hp.setAttribute('aria-label','Play slideshow');hp.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';}}
 hp.addEventListener('click',function(){{t?stop():play()}});
+function jump(n){{var was=!!t;if(was)stop();go(n);if(was)play();}}
+document.getElementById('hprev').addEventListener('click',function(){{jump(i-1)}});document.getElementById('hnext').addEventListener('click',function(){{jump(i+1)}});
+ds.forEach(function(d,k){{d.addEventListener('click',function(){{if(k!==i)jump(k)}})}});
 document.addEventListener('visibilitychange',function(){{if(document.hidden&&t){{clearInterval(t);t=-1}}else if(t===-1)play()}});
 if(rm)stop();else addEventListener('load',function(){{load(sl[1]);play()}});
 /* company filters */
