@@ -209,3 +209,9 @@ footer details li{margin:4px 0}
  .vslide video{object-fit:contain!important;object-position:80% 50%}
 }
 @media (max-width:420px){.dots{gap:2px}.dots .dot{width:16px}.hctl{gap:8px}.hctl .hpn{width:34px;height:34px}}
+
+/* v2.4.1: phone hero - credit sits above the slideshow controls, never over them */
+@media (max-width:860px){
+ .hero .wrap{padding-bottom:116px}
+ .hero > .credit{bottom:68px;right:14px;left:14px;max-width:none;text-align:right}
+}
