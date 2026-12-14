@@ -14,5 +14,5 @@ jobs:
           if [ -s tools/commons_pick.txt ]; then python3 tools/commons_fetch.py get; fi
       - run: |
           git config user.name "rpm2050-bot"; git config user.email "rob@rpm2050.com"
-          git add -A tools img 2>/dev/null || true
+          git add -A tools; [ -d img ] && git add -A img || true
           git diff --cached --quiet || (git commit -m "Commons candidates/photos with license metadata [skip ci]" && git push)
