@@ -88,6 +88,7 @@ h2{font:500 clamp(36px,4.4vw,58px)/1.05 var(--serif);margin:14px 0 0;letter-spac
 .co .go::before{content:"";position:absolute;inset:0;z-index:3}
 .co .go:hover{text-decoration:underline}
 .sce406{height:30px;width:auto;display:block;margin:2px 0 6px}
+.t406{height:64px;width:auto;display:block;margin:2px 0 8px}
 .st{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:rgba(20,20,20,.62);color:#fff;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .st.live{background:#1F6B4A}.st.future{background:rgba(20,20,20,.45);border:1px solid rgba(255,255,255,.5)}
 /* RPM in Motion */
@@ -182,7 +183,7 @@ footer details li{margin:4px 0}
  .grid{grid-template-columns:1fr 1fr;gap:10px}
  .co .ph{aspect-ratio:1/1}.co .bd{padding:12px 12px 14px}.co h3{font-size:20px;margin:2px 0 4px}.co .kick{font-size:9px;letter-spacing:.18em}
  .co p{font-size:13px;line-height:1.45}
- .co .go{font-size:13px;padding-top:8px}.co .st{left:8px;top:8px;font-size:9px;padding:6px 8px}.co .pc{display:none}.sce406{height:22px}
+ .co .go{font-size:13px;padding-top:8px}.co .st{left:8px;top:8px;font-size:9px;padding:6px 8px}.co .pc{display:none}.sce406{height:22px}.t406{height:46px}
  .mo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:30px -18px 0;padding:0 18px 6px;scroll-padding-inline:18px;scrollbar-width:none}.mo::-webkit-scrollbar{display:none}
  .mi{flex:0 0 82%;scroll-snap-align:start}
  .mv,.inn,.ct{grid-template-columns:1fr;gap:30px}
