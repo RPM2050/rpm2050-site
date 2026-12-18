@@ -222,3 +222,29 @@ footer details li{margin:4px 0}
 .mi .kind{align-self:flex-start;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-bottom:8px}
 .mi .kind.completed{background:#E3EFE7;color:#22553A}
 .mi .kind.future{background:#F3E6D8;color:#7A4524}
+/* v2.7 (Rob Dec 17 18:50): operating businesses featured; development and future initiatives separated; no filter chips */
+.cogroup{margin-top:38px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cogroup h3{font:600 26px/1.1 var(--serif);margin:0;color:var(--ink)}
+.cogroup p{margin:0;color:var(--mute);font-size:15px}
+.grid.op{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+.co.feat{flex-direction:row;min-height:300px}
+.co.feat .ph{flex:0 0 48%;aspect-ratio:auto}
+.co.feat .bd{padding:28px 28px 26px;justify-content:center}
+.co.feat h3{font-size:34px}.co.feat p{font-size:16px}
+.grid.dv{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
+.co .st.live{background:#1f6b45;color:#fff}
+.ct .who{line-height:1.6}.ct .who b{font-weight:600;color:var(--ink)}
+@media (max-width:1080px){.grid.op{grid-template-columns:1fr}.grid.dv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+ .cogroup{margin-top:28px;gap:4px 10px}.cogroup h3{font-size:22px}.cogroup p{font-size:14px;flex-basis:100%}
+ .grid.op{gap:14px}
+ .co.feat{flex-direction:column;min-height:0}.co.feat .ph{flex:none;aspect-ratio:16/10}.co.feat .bd{padding:18px 18px 20px}
+ .co.feat h3{font-size:28px}.co.feat p{font-size:15px}.co.feat .go{font-size:15px;padding-top:12px}
+ .co.feat .sce406{height:30px}.co.feat .t406{height:56px}
+ /* development + future: one compact row each – photo left, text right */
+ .grid.dv{grid-template-columns:1fr;gap:10px}
+ .grid.dv .co{flex-direction:row;min-height:0}
+ .grid.dv .co .ph{flex:0 0 112px;aspect-ratio:auto;min-height:112px}
+ .grid.dv .co .st{display:none} /* the group heading already says In development / Future */
+ .grid.dv .co .bd{padding:12px 14px}.grid.dv .co h3{font-size:21px}.grid.dv .co p{font-size:13.5px}
+}
