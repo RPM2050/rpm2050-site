@@ -253,3 +253,14 @@ footer details li{margin:4px 0}
 .mvtag{margin:44px 0 0;text-align:center;color:#fff;font:500 italic 26px var(--serif);text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .mvtag b{display:block;font:600 13px/1.4 var(--sans,inherit);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--copperL);margin-bottom:6px}
 @media (max-width:860px){.mv.mv3{grid-template-columns:1fr;gap:28px}.mvtag{font-size:22px}}
+/* Dec 20 (Rob): phone readability for company cards + stronger tagline */
+@media (max-width:860px){
+ .hero .tag{font-size:26px;line-height:1.25;margin-top:16px;color:#f6d8b8;letter-spacing:.005em;font-weight:600;text-wrap:balance;max-width:16ch}
+ .grid.dv .co{flex-direction:column}
+ .grid.dv .co .ph{flex:none;aspect-ratio:16/9;min-height:0}
+ .grid.dv .co .bd{padding:16px 18px 18px}
+ .grid.dv .co h3{font-size:24px;margin:4px 0 8px}
+ .grid.dv .co .kick{font-size:10.5px;letter-spacing:.2em}
+ .grid.dv .co p{font-size:16px;line-height:1.55;color:rgba(255,255,255,.9)}
+ .co.feat p{font-size:16px;color:rgba(255,255,255,.9)}
+}
