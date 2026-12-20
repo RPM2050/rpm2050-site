@@ -248,3 +248,8 @@ footer details li{margin:4px 0}
  .grid.dv .co .st{display:none} /* the group heading already says In development / Future */
  .grid.dv .co .bd{padding:12px 14px}.grid.dv .co h3{font-size:21px}.grid.dv .co p{font-size:13.5px}
 }
+/* Dec 20 foundation v1.0: mission, vision, guiding principle side by side + tagline */
+.mv.mv3{grid-template-columns:repeat(3,1fr);gap:44px}
+.mvtag{margin:44px 0 0;text-align:center;color:#fff;font:500 italic 26px var(--serif);text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.mvtag b{display:block;font:600 13px/1.4 var(--sans,inherit);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--copperL);margin-bottom:6px}
+@media (max-width:860px){.mv.mv3{grid-template-columns:1fr;gap:28px}.mvtag{font-size:22px}}
