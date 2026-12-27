@@ -275,6 +275,8 @@ footer details li{margin:4px 0}
 .ph.glimpse img:nth-child(2){object-position:50% 40%}
 .ph.glimpse img:nth-child(3){object-position:50% 50%}
 .ph.glimpse img:nth-child(4){object-position:20% 90%}
+.ph.glimpse .gl.one{grid-template-columns:1fr;grid-template-rows:1fr;gap:0}
+.ph.glimpse .gl.one img{object-position:35% 70%}
 .co.scw .sclogo{display:block;height:34px;width:auto;max-width:240px;margin:2px 0 6px;filter:brightness(0) invert(1)}
 .cats{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .cats li{font:600 12px/1 var(--sans);letter-spacing:.03em;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.9)}
