@@ -11,7 +11,7 @@
  --serif:"Cormorant",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
  --r:6px;--wrap:1200px;
  /* company accents (corporate page only; each company's own site may extend its palette) */
- --c-sce:#1B1D20;--c-timber:#2F4636;--c-trading:#4A4632;--c-chalet:#4A3F35;--c-outfitters:#2C4434;--c-media:#1E2A3A;--c-tech:#232C35;--c-properties:#3D3830}
+ --c-sce:#1B1D20;--c-timber:#2F4636;--c-trading:#4A4632;--c-chalet:#4A3F35;--c-outfitters:#2C4434;--c-media:#1E2A3A;--c-tech:#232C35;--c-properties:#3D3830;--c-trail:#24403A}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:var(--copper)}
@@ -293,3 +293,9 @@ footer details li{margin:4px 0}
 .brands small{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.82)}
 @media (max-width:1080px){.brands ul{grid-template-columns:1fr}.brands a{flex-direction:row;text-align:left;gap:12px;padding:10px 12px}}
 @media (max-width:860px){.co.feat.scw .ph{flex:none;aspect-ratio:1/1;min-height:0}.co.scw .sclogo{height:28px}.bdg,.bdg img{width:56px;height:56px}.bdg.fur{width:56px;height:52px}.bdg.fur img{width:116px;height:auto;margin:1px 0 0 -30px}.brands a{min-height:72px}.cats li{font-size:11.5px;padding:6px 9px}}
+
+/* Our Trails – first RPM 2050 product */
+.co.trl{grid-column:1/-1}
+.co.feat.trl .ph{flex:0 0 44%}
+.co.trl .cats{margin:14px 0 0}
+@media (max-width:860px){.co.feat.trl .ph{flex:none;aspect-ratio:16/10;min-height:0}}
