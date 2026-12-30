@@ -299,3 +299,20 @@ footer details li{margin:4px 0}
 .co.feat.trl .ph{flex:0 0 44%}
 .co.trl .cats{margin:14px 0 0}
 @media (max-width:860px){.co.feat.trl .ph{flex:none;aspect-ratio:16/10;min-height:0}}
+
+/* Our Trails card v2 (Rob Dec 29): stats, QR, clear call to action */
+.co.trl .bd{display:flex;flex-direction:column}
+.co.trl .trl-tag{font-style:italic;opacity:.85;margin:-4px 0 10px;font-size:1.05em}
+.trl-stats{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px;padding:0}
+.trl-stats li{border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 10px;text-align:center;background:rgba(255,255,255,.05)}
+.trl-stats b{display:block;font-size:1.35em;line-height:1.1}
+.trl-stats span{display:block;font-size:.78em;opacity:.8;margin-top:2px}
+.trl-cta{display:flex;align-items:center;gap:18px;margin-top:auto;padding-top:18px}
+.trl-go{flex:1;min-width:0}
+.trl-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#E9B86A;color:#1E2A26;font-weight:700;text-decoration:none}
+.trl-btn:hover{filter:brightness(1.07)}.trl-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.trl-hint{font-size:.85em;opacity:.8;margin:10px 0 0;line-height:1.4}
+.trl-qr{margin:0;text-align:center;flex:0 0 auto}
+.trl-qr img{display:block;width:112px;height:112px;background:#fff;padding:6px;border-radius:8px}
+.trl-qr figcaption{font-size:.72em;opacity:.8;margin-top:6px;line-height:1.25}
+@media (max-width:860px){.trl-stats{grid-template-columns:repeat(2,1fr)}.trl-qr{display:none}.trl-btn{width:100%;justify-content:center;box-sizing:border-box}}
