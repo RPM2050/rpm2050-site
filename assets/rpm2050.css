@@ -316,3 +316,16 @@ footer details li{margin:4px 0}
 .trl-qr img{display:block;width:112px;height:112px;background:#fff;padding:6px;border-radius:8px}
 .trl-qr figcaption{font-size:.72em;opacity:.8;margin-top:6px;line-height:1.25}
 @media (max-width:860px){.trl-stats{grid-template-columns:repeat(2,1fr)}.trl-qr{display:none}.trl-btn{width:100%;justify-content:center;box-sizing:border-box}}
+/* Our Trails card v3 (Rob Dec 31): matches sweeneycreek.com – Everyday Outdoor Companion + app screens */
+.co.trl .ph.trl-phones{display:flex;align-items:flex-end;justify-content:center;gap:0;padding:30px 3% 0;background:linear-gradient(180deg,#F4EEE2,#E4D9C3);overflow:hidden;min-height:0}
+.co.trl .ph.trl-phones::after{display:none}
+.co.trl .trl-phones .pf{margin:0;flex:0 0 38%;position:relative;z-index:1;border:6px solid #1E2A26;border-bottom:0;border-radius:26px 26px 0 0;overflow:hidden;background:#1E2A26;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.co.trl .trl-phones .pf.mid{flex:0 0 46%;z-index:2;margin:0 -9%}
+.co.trl .trl-phones .pf.side{margin-bottom:-40px}
+.co.trl .trl-phones .pf img{display:block;width:100%;height:auto;aspect-ratio:750/1356;object-fit:cover;object-position:top}
+.co.trl .trl-h{font-weight:500;line-height:1.08;margin:2px 0 4px}
+.co.trl .trl-h em{display:block;font-style:italic}
+.co.trl .trl-sub{font-family:Cormorant,Georgia,serif;font-size:1.2em;opacity:.92;margin:0 0 12px}
+.co.trl .bd p+p{margin-top:10px}
+.co.trl .bd p.trl-free{font-weight:700;font-size:1.1em;margin-top:14px}
+@media (max-width:860px){.co.trl .ph.trl-phones{aspect-ratio:auto;height:300px;padding:22px 12% 0}.co.trl .trl-phones .pf.side{margin-bottom:-60px}.co.trl .trl-phones .pf{border-width:4px;border-radius:18px 18px 0 0}}
