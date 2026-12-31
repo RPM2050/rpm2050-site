@@ -1,0 +1,58 @@
+/* Our Trails banner, Dec 31 2026. Same design as sweeneycreek.com. */
+.co.otb{position:relative;overflow:hidden;isolation:isolate;background:#14261e;color:#fff;container-type:inline-size;font-family:Inter,system-ui,sans-serif}
+.co.otb *{box-sizing:border-box}
+.co.otb .otb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.co.otb::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10211af5 0%,#10211ae8 30%,#10211a99 52%,#10211a14 74%,#10211a1f 100%),linear-gradient(0deg,#10211a80 0%,#10211a00 34%)}
+.co.otb .otb-in{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:48px;align-items:center;padding:48px 48px 44px}
+.co.otb .otb-brand{display:flex;align-items:center;gap:12px;margin:0 0 22px}
+.co.otb .otb-brand img{width:46px;height:46px;padding:5px;border-radius:50%;background:#f8f4ea}
+.co.otb .otb-brand b{display:block;font:500 27px/1 Cormorant,Georgia,serif;color:#fff}
+.co.otb .otb-brand small{display:block;margin-top:3px;font-size:14px;color:#ffffffd9}
+.co.otb .otb-brand i{margin-left:6px;padding:5px 11px;border:1px solid #ffffff66;border-radius:99px;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#fff}
+.co.otb .otb-h{margin:0 0 18px;font:500 66px/1 Cormorant,Georgia,serif;letter-spacing:-.012em;color:#fff;text-wrap:balance}
+.co.otb .otb-h em{display:block;font-style:italic;color:#efd3a0}
+.co.otb .otb-say{max-width:510px;margin:0;font-size:18px;line-height:1.55;color:#fffffff0}
+.co.otb .otb-n{display:flex;gap:0;margin:26px 0 28px;padding:0;list-style:none}
+.co.otb .otb-n li{flex:0 1 auto;padding:0 22px;border-left:1px solid #ffffff40;font-size:14px;line-height:1.3;color:#ffffffd9}
+.co.otb .otb-n li:first-child{padding-left:0;border:0}
+.co.otb .otb-n b{display:block;font:500 38px/1 Cormorant,Georgia,serif;color:#fff;font-variant-numeric:lining-nums}
+.co.otb .otb-do{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.co.otb .otb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:99px;background:#e9b86a;color:#14261e;font:600 17px/1 Inter,system-ui,sans-serif;text-decoration:none;transition:background .2s}
+.co.otb .otb-btn:hover{background:#f4cb87}
+.co.otb .otb-add{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:#e9b86a;text-underline-offset:6px;text-decoration-thickness:2px}
+.co.otb a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.co.otb .otb-free{margin:18px 0 0;font:italic 500 20px/1.3 Cormorant,Georgia,serif;color:#ffffffe6}
+.co.otb .otb-phone{margin:-14px 0 -22px;justify-self:center}
+.co.otb .otb-phone img{display:block;width:372px;height:auto}
+.co.otb .otb-qr{position:absolute;right:28px;bottom:44px;margin:0;text-align:center}
+.co.otb .otb-qr img{display:block;width:92px;height:92px;margin:0 auto;padding:7px;border-radius:10px;background:#fff}
+.co.otb .otb-qr figcaption{margin-top:7px;font-size:12px;line-height:1.35;color:#fff;text-shadow:0 1px 3px #000c}
+.co.otb .otb-pc{position:absolute;right:14px;bottom:9px;font-size:11px;color:#ffffffd9;text-shadow:0 1px 3px #000}
+@container (max-width:1180px){.co.otb .otb-in{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:20px;padding:40px 40px 36px 44px}
+.co.otb .otb-h{font-size:58px}
+.co.otb .otb-say{font-size:17px}
+.co.otb .otb-n li{padding:0 16px}
+.co.otb .otb-n b{font-size:34px}
+.co.otb .otb-phone{justify-self:start;margin-left:14px}
+.co.otb .otb-phone img{width:350px}}
+@container (max-width:1090px){.co.otb .otb-qr{display:none}
+.co.otb .otb-phone{justify-self:center;margin-left:0}}
+@container (max-width:960px){.co.otb .otb-phone{justify-self:center;margin-left:0}
+.co.otb .otb-phone img{width:300px}
+.co.otb .otb-h{font-size:48px}}
+@container (max-width:760px){.co.otb::before{background:linear-gradient(180deg,#10211af5 0%,#10211ae6 50%,#10211a8c 74%,#10211a33 100%)}
+.co.otb .otb-in{grid-template-columns:1fr;gap:18px;padding:38px 22px 34px}
+.co.otb .otb-h{font-size:clamp(42px,12.4cqw,60px)}
+.co.otb .otb-n{display:grid;grid-template-columns:1fr 1fr;gap:16px 0}
+.co.otb .otb-n li,.co.otb .otb-n li:first-child{padding:0 0 0 14px;border-left:2px solid #e9b86a}
+.co.otb .otb-btn{width:100%}
+.co.otb .otb-add{margin:0 auto}
+.co.otb .otb-free{text-align:center}
+.co.otb .otb-phone{margin:0 0 -8px}
+.co.otb .otb-phone img{width:min(318px,88cqw)}}
+.co.otb{border:4px solid #d9a556;border-radius:16px;box-shadow:0 0 0 7px #fffdf7,0 0 0 9px #14261e,0 26px 60px -8px #0b1712a6}
+
+.co.otb{display:block;grid-column:1/-1;min-height:0;margin:14px 9px 34px}
+.co.otb .otb-bg{transform:none}.co.otb .otb-brand i{font-style:normal}
+@container (max-width:420px){.co.otb .otb-in{padding:32px 18px 34px}.co.otb .otb-brand{gap:10px}.co.otb .otb-brand i{margin-left:auto;padding:5px 9px;font-size:11px}.co.otb .otb-n li{font-size:13.5px;white-space:nowrap}}
+.co.otb .otb-brand i,.co.otb .otb-brand small{white-space:nowrap}
