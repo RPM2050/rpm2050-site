@@ -323,6 +323,7 @@ footer details li{margin:4px 0}
 .co.trl .trl-phones .pf.mid{flex:0 0 46%;z-index:2;margin:0 -9%}
 .co.trl .trl-phones .pf.side{margin-bottom:-40px}
 .co.trl .trl-phones .pf img{display:block;width:100%;height:auto;aspect-ratio:750/1356;object-fit:cover;object-position:top}
+.co.trl .bd .cats{margin:12px 0 2px}.co.trl .bd .cats+p{margin-top:12px}
 .co.trl .trl-h{font-weight:500;line-height:1.08;margin:2px 0 4px}
 .co.trl .trl-h em{display:block;font-style:italic}
 .co.trl .trl-sub{font-family:Cormorant,Georgia,serif;font-size:1.2em;opacity:.92;margin:0 0 12px}
