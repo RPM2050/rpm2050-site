@@ -332,3 +332,7 @@ footer details li{margin:4px 0}
 .co.trl .bd p+p{margin-top:10px}
 .co.trl .bd p.trl-free{font-weight:700;font-size:1.1em;margin-top:14px}
 @media (max-width:860px){.co.trl .ph.trl-phones{aspect-ratio:auto;padding:22px 6%}}
+
+/* Jan 1 2027 (RPM wording draft): with Timber406 on hold, SCE406 is the only card in the first row – give it the full row like the store card */
+.grid.op>.co.feat[style*="--c-sce"]{grid-column:1/-1}
+.grid.op>.co.feat[style*="--c-sce"] .ph{flex:0 0 40%}

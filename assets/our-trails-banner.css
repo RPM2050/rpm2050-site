@@ -56,3 +56,8 @@
 .co.otb .otb-bg{transform:none}.co.otb .otb-brand i{font-style:normal}
 @container (max-width:420px){.co.otb .otb-in{padding:32px 18px 34px}.co.otb .otb-brand{gap:10px}.co.otb .otb-brand i{margin-left:auto;padding:5px 9px;font-size:11px}.co.otb .otb-n li{font-size:13.5px;white-space:nowrap}}
 .co.otb .otb-brand i,.co.otb .otb-brand small{white-space:nowrap}
+
+/* SC-04-R2: the trail count is a longer line – let it wrap and take a full row in the 2-column phone layout */
+.co.otb .otb-n li.otb-wide{max-width:15em;white-space:normal}
+@container (max-width:760px){.co.otb .otb-n li.otb-wide{grid-column:1/-1;max-width:none}}
+@container (max-width:420px){.co.otb .otb-n li,.co.otb .otb-n li.otb-wide{white-space:normal}}
